@@ -57,17 +57,41 @@ const EMPTY_OPTICS = {
   light: 1,
   rim: 1.2,
   borderColor: '#ffffff',
-  borderAlpha: 0.55,
-  borderWidth: 1.1,
+  borderAlpha: 0.45,
+  borderWidth: 1,
   outlineColor: '#0f172a',
   outlineAlpha: 0.07,
-  refraction: 1.9,
+  refraction: 1.7,
   bendDepth: 1,
   bendCurve: 7,
   saturation: 1.9,
   fresnel: 1.35,
   reflection: 1.35,
 }
+
+/** The panels' layout classes. The kit card paints its own CSS drop shadow inside the card; on a panel this big that reads as a grey halo round the rim, so it is hidden and the glass's own rim does the work. */
+const PANEL_CLASS =
+  'flex min-h-0 flex-col gap-3 rounded-[24px] p-4 sm:rounded-[28px] [&>span[aria-hidden]]:hidden'
+
+const PANEL_OPTICS = {
+  light: 1,
+  rim: 1.1,
+  borderColor: '#ffffff',
+  borderAlpha: 0.6,
+  borderWidth: 1.1,
+  outlineColor: '#0f172a',
+  outlineAlpha: 0.05,
+  refraction: 1.2,
+  bendDepth: 0.6,
+  bendCurve: 10,
+  saturation: 1.6,
+  bevel: 0.25,
+  fresnel: 0.7,
+  reflection: 0.8,
+  shadow: 0,
+  dark: { tint: 0.35, borderAlpha: 0.32, outlineAlpha: 0.12 },
+}
+
 
 const FILTERS = [
   { value: 'all', label: 'All' },
@@ -236,7 +260,7 @@ export default function App() {
   })
 
   return (
-    <div className="min-h-dvh overflow-x-clip bg-[#eef1f7] bg-[radial-gradient(55%_45%_at_10%_0%,#a5b4fc_0%,transparent_65%),radial-gradient(45%_40%_at_90%_5%,#f0abfc_0%,transparent_60%),radial-gradient(40%_40%_at_50%_100%,#99f6e4_0%,transparent_65%)] pt-[env(safe-area-inset-top)] text-neutral-900 dark:bg-[#0b0f1a] dark:bg-[radial-gradient(55%_45%_at_10%_0%,#4338ca_0%,transparent_65%),radial-gradient(45%_40%_at_90%_5%,#86198f_0%,transparent_60%),radial-gradient(40%_40%_at_50%_100%,#115e59_0%,transparent_65%)] dark:text-neutral-100">
+    <div className="min-h-dvh overflow-x-clip bg-[#e9eef8] bg-[radial-gradient(70%_55%_at_8%_2%,#a5b4fc_0%,transparent_70%),radial-gradient(55%_50%_at_92%_8%,#f0abfc_0%,transparent_65%),radial-gradient(55%_50%_at_50%_102%,#99f6e4_0%,transparent_70%)] dark:bg-[#0b0f1a] dark:bg-[radial-gradient(70%_55%_at_8%_2%,#4f46e5_0%,transparent_70%),radial-gradient(55%_50%_at_92%_8%,#a21caf_0%,transparent_65%),radial-gradient(55%_50%_at_50%_102%,#0d9488_0%,transparent_70%)] pt-[env(safe-area-inset-top)] text-neutral-900 dark:text-neutral-100">
       <header className="flex h-14 items-center gap-3 px-4">
         <span className="text-sm font-semibold tracking-tight">ProductivityHub</span>
         <div className="ml-auto flex items-center gap-2">
@@ -251,7 +275,12 @@ export default function App() {
       </header>
 
       <main className="grid grid-cols-1 gap-3 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] lg:h-[calc(100dvh-3.5rem)] lg:min-h-0 lg:grid-cols-2 lg:pb-3">
-        <section className="flex min-h-0 flex-col gap-3 rounded-[24px] bg-white/55 p-4 ring-1 ring-black/5 sm:rounded-[28px] dark:bg-[#0b1220]/65 dark:ring-white/10">
+        <GlassCard
+          tint={0.22}
+          blur={18}
+          optics={PANEL_OPTICS}
+          className={PANEL_CLASS}
+        >
           <div className="flex h-10 shrink-0 items-center justify-between gap-2">
             <h2 className="text-base font-semibold">Notepad</h2>
             <GlassButton
@@ -337,9 +366,14 @@ export default function App() {
               </GlassAccordion>
             )}
           </div>
-        </section>
+        </GlassCard>
 
-        <section className="flex min-h-0 flex-col gap-3 rounded-[24px] bg-white/55 p-4 ring-1 ring-black/5 sm:rounded-[28px] dark:bg-[#0b1220]/65 dark:ring-white/10">
+        <GlassCard
+          tint={0.22}
+          blur={18}
+          optics={PANEL_OPTICS}
+          className={PANEL_CLASS}
+        >
           <div className="flex h-10 shrink-0 items-center justify-between gap-2">
             <h2 className="text-base font-semibold">Todo</h2>
             <span className="text-xs font-medium opacity-60">
@@ -444,7 +478,7 @@ export default function App() {
               </div>
             )}
           </div>
-        </section>
+        </GlassCard>
       </main>
 
       <GlassDialog
