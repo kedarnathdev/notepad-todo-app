@@ -240,7 +240,8 @@ export default function App() {
             <GlassButton
               material="tinted"
               size="md"
-              className="bg-indigo-600 text-white"
+              pull={false}
+              className="overflow-hidden bg-indigo-600 text-white"
               icon={<HugeiconsIcon icon={NoteAddIcon} />}
               iconPosition="start"
               onClick={startNote}
@@ -250,6 +251,7 @@ export default function App() {
           </div>
 
           <GlassInput
+            optics={{ shadow: 0 }}
             size="md"
             className="w-full"
             placeholder="Search notes"
@@ -262,7 +264,7 @@ export default function App() {
 
           <div className="flex flex-col p-1 lg:min-h-0 lg:flex-1 lg:overflow-x-clip lg:overflow-y-auto">
             {visibleNotes.length === 0 ? (
-              <GlassCard className="p-6 text-center">
+              <GlassCard optics={{ shadow: 0 }} className="p-6 text-center">
                 <p className="text-sm font-medium">
                   {notes.length === 0 ? 'No notes yet' : 'No notes match'}
                 </p>
@@ -273,7 +275,7 @@ export default function App() {
                 </p>
               </GlassCard>
             ) : (
-              <GlassAccordion multiple value={openNotes} onValueChange={setOpenNotes}>
+              <GlassAccordion optics={{ shadow: 0 }} multiple value={openNotes} onValueChange={setOpenNotes}>
                 <GlassAccordionList className="!items-stretch gap-2">
                   {visibleNotes.map((note) => (
                     <GlassAccordionItem key={note.id} value={note.id} className="!w-full">
@@ -285,7 +287,7 @@ export default function App() {
                         <p className="mt-2 text-xs opacity-60">
                           Updated {relativeTime(note.updatedAt)}
                         </p>
-                        <GlassButtonGroup aria-label="Note actions" size="md" className="mt-4">
+                        <GlassButtonGroup aria-label="Note actions" size="md" className="mt-4 overflow-hidden">
                           <GlassButtonGroupItem
                             aria-label="Edit note"
                             onClick={() => openNote(note)}
@@ -325,6 +327,7 @@ export default function App() {
 
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
             <GlassInput
+              optics={{ shadow: 0 }}
               size="md"
               className="w-full sm:min-w-0 sm:flex-1"
               placeholder="Add a task"
@@ -343,7 +346,8 @@ export default function App() {
             <GlassButton
               material="tinted"
               size="md"
-              className="w-full bg-violet-600 text-white sm:w-auto"
+              pull={false}
+              className="w-full overflow-hidden bg-violet-600 text-white sm:w-auto"
               icon={<HugeiconsIcon icon={PlusSignIcon} />}
               iconPosition="start"
               onClick={() => void addTodo()}
@@ -363,7 +367,7 @@ export default function App() {
 
           <div className="flex flex-col p-1 lg:min-h-0 lg:flex-1 lg:overflow-x-clip lg:overflow-y-auto">
             {visibleTodos.length === 0 ? (
-              <GlassCard className="p-6 text-center">
+              <GlassCard optics={{ shadow: 0 }} className="p-6 text-center">
                 <p className="text-sm font-medium">
                   {todos.length === 0 ? 'Nothing on the list' : 'Nothing here'}
                 </p>
@@ -387,7 +391,7 @@ export default function App() {
                     <GlassButtonGroup
                       aria-label={`Actions for ${todo.text}`}
                       size="md"
-                      className="ml-auto shrink-0"
+                      className="ml-auto shrink-0 overflow-hidden"
                     >
                       <GlassButtonGroupItem
                         aria-label="Edit task"
