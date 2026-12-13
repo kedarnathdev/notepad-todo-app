@@ -2,12 +2,12 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import {
   Delete02Icon,
   NoteAddIcon,
+  PlusSignIcon,
   PencilEdit02Icon,
   Search01Icon,
 } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useState } from 'react'
 
-import { GlassActionButton } from '@/components/liquid-glass/glass-action-button'
 import {
   GlassAccordion,
   GlassAccordionContent,
@@ -339,17 +339,16 @@ export default function App() {
                 }
               }}
             />
-            <GlassActionButton
+            <GlassButton
               material="tinted"
               size="md"
               className="bg-violet-600 text-white"
-              pendingLabel="Adding"
-              successLabel="Added"
-              resetAfter={1400}
-              onAction={addTodo}
+              icon={<HugeiconsIcon icon={PlusSignIcon} />}
+              iconPosition="start"
+              onClick={() => void addTodo()}
             >
               Add task
-            </GlassActionButton>
+            </GlassButton>
           </div>
 
           <GlassTabs<Filter>
@@ -504,7 +503,7 @@ export default function App() {
         </GlassDialogContent>
       </GlassDialog>
 
-      <GlassToaster />
+      <GlassToaster side="bottom" align="end" />
     </div>
   )
 }
