@@ -52,6 +52,23 @@ type Filter = 'all' | 'active' | 'completed'
 
 type PendingDelete = { kind: 'note' | 'todo'; id: string; label: string }
 
+/** The empty-state card's glass: a light, near-clear pane with a lit rim, so it reads as glass on the panel rather than a white slab. */
+const EMPTY_OPTICS = {
+  light: 1,
+  rim: 1.2,
+  borderColor: '#ffffff',
+  borderAlpha: 0.55,
+  borderWidth: 1.1,
+  outlineColor: '#0f172a',
+  outlineAlpha: 0.07,
+  refraction: 1.9,
+  bendDepth: 1,
+  bendCurve: 7,
+  saturation: 1.9,
+  fresnel: 1.35,
+  reflection: 1.35,
+}
+
 const FILTERS = [
   { value: 'all', label: 'All' },
   { value: 'active', label: 'Active' },
@@ -264,11 +281,16 @@ export default function App() {
 
           <div className="flex flex-col p-1 lg:min-h-0 lg:flex-1 lg:overflow-x-clip lg:overflow-y-auto">
             {visibleNotes.length === 0 ? (
-              <GlassCard optics={{ shadow: 0 }} className="p-6 text-center">
-                <p className="text-sm font-medium">
+              <GlassCard
+                tint={0.06}
+                blur={26}
+                className="flex min-h-[150px] flex-1 flex-col items-center justify-center gap-1.5 p-6 text-center"
+                optics={EMPTY_OPTICS}
+              >
+                <p className="text-sm font-semibold">
                   {notes.length === 0 ? 'No notes yet' : 'No notes match'}
                 </p>
-                <p className="mt-1 text-xs opacity-60">
+                <p className="mt-1 text-xs opacity-70">
                   {notes.length === 0
                     ? 'Press New note to start one.'
                     : 'Try a different search.'}
@@ -367,11 +389,16 @@ export default function App() {
 
           <div className="flex flex-col p-1 lg:min-h-0 lg:flex-1 lg:overflow-x-clip lg:overflow-y-auto">
             {visibleTodos.length === 0 ? (
-              <GlassCard optics={{ shadow: 0 }} className="p-6 text-center">
-                <p className="text-sm font-medium">
+              <GlassCard
+                tint={0.06}
+                blur={26}
+                className="flex min-h-[150px] flex-1 flex-col items-center justify-center gap-1.5 p-6 text-center"
+                optics={EMPTY_OPTICS}
+              >
+                <p className="text-sm font-semibold">
                   {todos.length === 0 ? 'Nothing on the list' : 'Nothing here'}
                 </p>
-                <p className="mt-1 text-xs opacity-60">
+                <p className="mt-1 text-xs opacity-70">
                   {todos.length === 0
                     ? 'Type a task above, then tap Add task.'
                     : 'Switch the filter to see the rest.'}

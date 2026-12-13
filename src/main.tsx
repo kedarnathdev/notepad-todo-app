@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 
 import App from './App.tsx'
+import '@fontsource-variable/inter'
 import './index.css'
 import { DARK_KEY, readJson } from '@/lib/store'
 
