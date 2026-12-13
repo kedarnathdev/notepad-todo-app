@@ -219,7 +219,7 @@ export default function App() {
   })
 
   return (
-    <div className="min-h-dvh bg-[#eef1f7] bg-[radial-gradient(55%_45%_at_10%_0%,#a5b4fc_0%,transparent_65%),radial-gradient(45%_40%_at_90%_5%,#f0abfc_0%,transparent_60%),radial-gradient(40%_40%_at_50%_100%,#99f6e4_0%,transparent_65%)] text-neutral-900 dark:bg-[#0b0f1a] dark:bg-[radial-gradient(55%_45%_at_10%_0%,#4338ca_0%,transparent_65%),radial-gradient(45%_40%_at_90%_5%,#86198f_0%,transparent_60%),radial-gradient(40%_40%_at_50%_100%,#115e59_0%,transparent_65%)] dark:text-neutral-100">
+    <div className="min-h-dvh overflow-x-clip bg-[#eef1f7] bg-[radial-gradient(55%_45%_at_10%_0%,#a5b4fc_0%,transparent_65%),radial-gradient(45%_40%_at_90%_5%,#f0abfc_0%,transparent_60%),radial-gradient(40%_40%_at_50%_100%,#99f6e4_0%,transparent_65%)] pt-[env(safe-area-inset-top)] text-neutral-900 dark:bg-[#0b0f1a] dark:bg-[radial-gradient(55%_45%_at_10%_0%,#4338ca_0%,transparent_65%),radial-gradient(45%_40%_at_90%_5%,#86198f_0%,transparent_60%),radial-gradient(40%_40%_at_50%_100%,#115e59_0%,transparent_65%)] dark:text-neutral-100">
       <header className="flex h-14 items-center gap-3 px-4">
         <span className="text-sm font-semibold tracking-tight">ProductivityHub</span>
         <div className="ml-auto flex items-center gap-2">
@@ -233,9 +233,9 @@ export default function App() {
         </div>
       </header>
 
-      <main className="grid grid-cols-1 gap-3 px-3 pb-3 lg:h-[calc(100dvh-3.5rem)] lg:min-h-0 lg:grid-cols-2">
-        <section className="flex min-h-0 flex-col gap-3 rounded-[28px] border border-white/50 bg-white/40 p-4 dark:border-white/10 dark:bg-[#0b1220]/60">
-          <div className="flex h-10 items-center justify-between gap-2">
+      <main className="grid grid-cols-1 gap-3 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] lg:h-[calc(100dvh-3.5rem)] lg:min-h-0 lg:grid-cols-2 lg:pb-3">
+        <section className="flex min-h-0 flex-col gap-3 rounded-[24px] bg-white/55 p-4 ring-1 ring-black/5 sm:rounded-[28px] dark:bg-[#0b1220]/65 dark:ring-white/10">
+          <div className="flex h-10 shrink-0 items-center justify-between gap-2">
             <h2 className="text-base font-semibold">Notepad</h2>
             <GlassButton
               material="tinted"
@@ -260,7 +260,7 @@ export default function App() {
             start={<HugeiconsIcon icon={Search01Icon} />}
           />
 
-          <div className="min-h-0 flex-1 overflow-auto pr-1">
+          <div className="flex flex-col p-1 lg:min-h-0 lg:flex-1 lg:overflow-x-clip lg:overflow-y-auto">
             {visibleNotes.length === 0 ? (
               <GlassCard className="p-6 text-center">
                 <p className="text-sm font-medium">
@@ -268,7 +268,7 @@ export default function App() {
                 </p>
                 <p className="mt-1 text-xs opacity-60">
                   {notes.length === 0
-                    ? 'Press New note, or Ctrl+N, to start one.'
+                    ? 'Press New note to start one.'
                     : 'Try a different search.'}
                 </p>
               </GlassCard>
@@ -285,7 +285,7 @@ export default function App() {
                         <p className="mt-2 text-xs opacity-60">
                           Updated {relativeTime(note.updatedAt)}
                         </p>
-                        <GlassButtonGroup aria-label="Note actions" size="sm" className="mt-4">
+                        <GlassButtonGroup aria-label="Note actions" size="md" className="mt-4">
                           <GlassButtonGroupItem
                             aria-label="Edit note"
                             onClick={() => openNote(note)}
@@ -315,20 +315,21 @@ export default function App() {
           </div>
         </section>
 
-        <section className="flex min-h-0 flex-col gap-3 rounded-[28px] border border-white/50 bg-white/40 p-4 dark:border-white/10 dark:bg-[#0b1220]/60">
-          <div className="flex h-10 items-center justify-between gap-2">
+        <section className="flex min-h-0 flex-col gap-3 rounded-[24px] bg-white/55 p-4 ring-1 ring-black/5 sm:rounded-[28px] dark:bg-[#0b1220]/65 dark:ring-white/10">
+          <div className="flex h-10 shrink-0 items-center justify-between gap-2">
             <h2 className="text-base font-semibold">Todo</h2>
             <span className="text-xs font-medium opacity-60">
               {done} of {todos.length} done
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
             <GlassInput
               size="md"
-              className="min-w-0 flex-1"
-              placeholder="Add a task and press Enter"
+              className="w-full sm:min-w-0 sm:flex-1"
+              placeholder="Add a task"
               aria-label="New task"
+              enterKeyHint="done"
               value={draft}
               onValueChange={setDraft}
               clearLabel="Clear task"
@@ -342,7 +343,7 @@ export default function App() {
             <GlassButton
               material="tinted"
               size="md"
-              className="bg-violet-600 text-white"
+              className="w-full bg-violet-600 text-white sm:w-auto"
               icon={<HugeiconsIcon icon={PlusSignIcon} />}
               iconPosition="start"
               onClick={() => void addTodo()}
@@ -352,6 +353,7 @@ export default function App() {
           </div>
 
           <GlassTabs<Filter>
+            className="shrink-0"
             aria-label="Filter tasks"
             size="md"
             value={filter}
@@ -359,7 +361,7 @@ export default function App() {
             options={FILTERS.map((item) => ({ value: item.value, label: item.label }))}
           />
 
-          <div className="min-h-0 flex-1 overflow-auto pr-1">
+          <div className="flex flex-col p-1 lg:min-h-0 lg:flex-1 lg:overflow-x-clip lg:overflow-y-auto">
             {visibleTodos.length === 0 ? (
               <GlassCard className="p-6 text-center">
                 <p className="text-sm font-medium">
@@ -367,14 +369,14 @@ export default function App() {
                 </p>
                 <p className="mt-1 text-xs opacity-60">
                   {todos.length === 0
-                    ? 'Type a task above and press Enter.'
+                    ? 'Type a task above, then tap Add task.'
                     : 'Switch the filter to see the rest.'}
                 </p>
               </GlassCard>
             ) : (
               <div className="flex flex-col gap-2">
                 {visibleTodos.map((todo) => (
-                  <div key={todo.id} className="flex min-h-10 items-center gap-2">
+                  <div key={todo.id} className="flex min-h-11 items-center gap-2">
                     <Checkbox
                       label={todo.text}
                       checked={todo.completed}
@@ -384,7 +386,7 @@ export default function App() {
                     />
                     <GlassButtonGroup
                       aria-label={`Actions for ${todo.text}`}
-                      size="sm"
+                      size="md"
                       className="ml-auto shrink-0"
                     >
                       <GlassButtonGroupItem
@@ -420,7 +422,7 @@ export default function App() {
           if (!open) setEditingNote(null)
         }}
       >
-        <GlassDialogContent>
+        <GlassDialogContent initialFocus="content" className="max-w-[calc(100%-6rem)]">
           <GlassDialogTitle>{editingNote?.title ? 'Edit note' : 'New note'}</GlassDialogTitle>
           <GlassDialogDescription>
             The title and the line of text are saved together.
@@ -431,6 +433,7 @@ export default function App() {
               className="w-full"
               placeholder="Note title"
               aria-label="Note title"
+              enterKeyHint="next"
               value={noteTitle}
               onValueChange={setNoteTitle}
               clearLabel="Clear title"
@@ -440,6 +443,7 @@ export default function App() {
               className="w-full"
               placeholder="Note text"
               aria-label="Note text"
+              enterKeyHint="done"
               value={noteBody}
               onValueChange={setNoteBody}
               clearLabel="Clear text"
@@ -460,7 +464,7 @@ export default function App() {
           if (!open) setEditingTodo(null)
         }}
       >
-        <GlassDialogContent>
+        <GlassDialogContent initialFocus="content" className="max-w-[calc(100%-6rem)]">
           <GlassDialogTitle>Edit task</GlassDialogTitle>
           <GlassDialogDescription>Change the words of this task.</GlassDialogDescription>
           <GlassInput
@@ -487,7 +491,7 @@ export default function App() {
           if (!open) setPendingDelete(null)
         }}
       >
-        <GlassDialogContent>
+        <GlassDialogContent className="max-w-[calc(100%-6rem)]">
           <GlassDialogTitle>
             Delete {pendingDelete?.kind === 'note' ? 'note' : 'task'}?
           </GlassDialogTitle>
