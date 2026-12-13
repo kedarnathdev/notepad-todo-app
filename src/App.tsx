@@ -274,9 +274,9 @@ export default function App() {
               </GlassCard>
             ) : (
               <GlassAccordion multiple value={openNotes} onValueChange={setOpenNotes}>
-                <GlassAccordionList className="gap-2">
+                <GlassAccordionList className="!items-stretch gap-2">
                   {visibleNotes.map((note) => (
-                    <GlassAccordionItem key={note.id} value={note.id} className="max-w-full">
+                    <GlassAccordionItem key={note.id} value={note.id} className="!w-full">
                       <GlassAccordionTrigger>{note.title || 'Untitled note'}</GlassAccordionTrigger>
                       <GlassAccordionContent className="w-[min(26rem,100%)]">
                         <p className="text-sm break-words">
